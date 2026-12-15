@@ -3,57 +3,55 @@
 # human-lang-pls
 
 **Human language, please.**  
-让 AI **从零起草**的中文学术初稿，读起来像真人学者写的。
+让 AI **从零起草**的中文学术初稿，读起来更像真人学者写的文章。
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square)](./SKILL.md)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?style=flat-square&logo=node.js&logoColor=white)](./scripts/check_ai_tone.mjs)
 [![Dependencies](https://img.shields.io/badge/Dependencies-0-0284c7?style=flat-square)](./scripts/check_ai_tone.mjs)
 [![Tests](https://img.shields.io/badge/Tests-node%3Atest-4f46e5?style=flat-square)](./tests/check_ai_tone.test.mjs)
 
-[效果对比](#效果对比) · [核心特点](#核心特点) · [快速安装](#快速安装) · [体检脚本](#单独使用体检脚本) · [适用边界](#适用边界non-goals) · [English](#english-overview)
+[效果对比](#效果对比) · [特点说明](#特点说明) · [快速安装](#快速安装) · [体检脚本](#单独使用体检脚本) · [适用边界](#适用边界) · [English](#english-overview)
 
 </div>
 
 ---
 
-`human-lang-pls` 是一个面向导师、审稿人和同行这类**真人学术读者**的中文学术初稿写作 Agent Skill，附带一个零依赖的本地 Node.js 文本体检脚本。
+`human-lang-pls` 是一个面向导师、审稿人和同行这类**真人学术读者**的中文学术写作 Agent Skill，同时附带一个零依赖的本地 Node.js 检查脚本。
 
-它来源于两轮实证分析：
-1. 将 **2020 年前（ChatGPT 出现前）中文核心期刊真人综述** 与默认 AI 生成的同主题初稿，按**篇、段、句、词/字**四个粒度逐项拆解对照；
-2. 针对实际生成的长文做人工逐句审阅，进一步补齐了“政策/工程黑话”以及“去 AI 味矫枉过正变成口语省字”等隐蔽问题。
+里面的规则不是拍脑袋凑出来的，而是从两件事总结出来的。第一，我们收集了 **2020 年前（ChatGPT 出现前）中文核心期刊的真人综述**，让 AI 不带任何去 AI 味提示重写相同主题，再把整篇文章的结构、段落的节奏、句子的写法和具体的选词逐条拿来做对比。第二，把规则拿去试写长综述，再由真人逐句审阅，把第一版漏掉的政策工程黑话和改过头的口语省字问题，都补进了现在的规则和脚本里。
 
 ---
 
 ## 效果对比
 
+下面以**大语言模型检索增强生成（RAG）**综述里的常见段落为例：
+
 ### 默认 AI 常见写法
-> 近年来，随着高分辨质谱技术的持续演进，针对复杂生物基质中痕量外源物的非靶向筛查正由传统假设驱动模式迈向全息数据挖掘新阶段，然而样本前处理环节高度异质的基质干扰与提取选择性矛盾，构成了制约检测灵敏度提升的关键瓶颈，亟待构建涵盖去污验证与代谢物比值判定的“多维确证”规范体系。
+> 近年来，随着大语言模型与检索增强生成技术的持续演进，面向开放域问答的知识检索正由传统关键词匹配迈向多模态语义推理新阶段，然而高度异质的文档切分粒度与跨段落上下文依赖之间的矛盾，构成了制约回答忠实度提升的关键瓶颈，亟待构建涵盖动态重排与幻觉溯源的“多维确证”评估体系，为大模型落地应用提供坚实可靠的理论支撑。
 
 ### 使用 `human-lang-pls` 从零起草
-> 近年来，高分辨质谱在复杂生物样本的未知物筛查中用得越来越多。和依赖对照品的靶向分析不同，非靶向筛查可以一次采集更多化合物的精确质量信息。不过，全血和腐败组织里的脂质、盐类杂质很多，前处理做得太粗会压低信号，做得太细又容易丢掉部分极性化合物，这是目前检测灵敏度上不去的一个主要原因。
+> 近年来，检索增强生成（RAG）在开放域问答中应用得越来越多。和只靠模型自身参数作答相比，先检索外部文档再生成回答，可以明显减少事实性错误。不过，文档切得太碎容易丢失上下文，切得太长又会带入大量无关段落，干扰模型判断。怎样兼顾检索精度和上下文完整，是目前问答系统准确率很难继续提高的一个主要原因。
 
 ---
 
-## 核心特点
+## 特点说明
 
-- **基于真人顶刊实证，不误杀正常学术表达**  
-  不搞一刀切禁用词表。2020 年前的核心期刊同样正常使用 `随着……`、`近年来……`、`不仅……还……`、`一方面……另一方面……`，以及 `稳定性、选择性、磷酸化、依托咪酯、蛋白沉淀、表面张力、共聚焦显微镜、闭环控制、氨基末端、染色体结构变异` 等专业词，脚本与规范均内置了防误报保护。
-- **双端语域校准：既去黑话，也防滑向口语和单字省词**  
-  很多去 AI 味提示词容易把论文写散、写白。本 Skill 把目标锁在**标准双音节学术书面语**：
+- **对照真人顶刊，不误杀正常学术表达**  
+  很多去 AI 味的提示词喜欢把 `随着……`、`近年来……`、`不仅……还……` 一律禁掉，但 2020 年前的中文核心期刊其实都在正常使用这些表达。本 Skill 保留了这些正常的中文学术句式，也对 `稳定性、选择性、磷酸化、表面张力、共聚焦显微镜、闭环控制、氨基末端、前端开发、存储单元、地震断层、染色体结构变异` 等常见专业词做了防误报保护。
+- **既不写成公文黑话，也不写散成聊天口语**  
+  实际测试时很容易出现另一种跑偏：为了躲开公文词，AI 会顺手把论文写成口语大白话，或者把双音节词缩成单字。本 Skill 的目标，是中文核心期刊里最常见的**标准双音节学术书面语**：
 
-  | 过度紧绷（公文 / 政策 / 工程黑话）❌ | 标准双音节学术书面语 ✅ | 矫枉过正（聊天口语 / 单字省词）❌ |
+  | 过度紧绷（公文 / 政策 / 工程黑话）❌ | 标准双音节学术书面语 ✅ | 改过头（聊天口语 / 单字省词）❌ |
   | --- | --- | --- |
   | 审视、剖析、聚焦 | 关注、分析、考察 | 盯着、看 |
   | 存在明显张力、亟待补齐 | 存在矛盾、关注不足 | 关心不够、卡死 |
   | 尚未配置、未予配齐 | 没有配备、未配备、配备了 | 没配、也没准备、配了 |
   | 理顺体制机制、全生命周期 | 理清管理漏洞、全过程 | 看清缺在哪一环、挑出来改掉 |
 
-- **三分支文献硬约束，绝不编造引用**  
-  - 用户提供了文献或笔记：直接基于真实材料起草；
-  - 只给了题目，且运行环境有联网或学术检索工具：先查实一批真实论文与具体数据，再动笔；
-  - 无文献且离线无检索工具：**立刻停下向用户说明原因**，不凭记忆硬写空心教材，也不塞占位符。
-- **写完即体检，无终端也能优雅降级**  
-  有终端时自动调用零依赖脚本 [check_ai_tone.mjs](./scripts/check_ai_tone.mjs) 逐句定位 `FAIL` / `WARN` 项并定向修正；没有终端权限时，自动切换为 [SKILL.md](./SKILL.md) 末尾的 6 项人工自查清单。
+- **写初稿必须有真实文献，不编造引用**  
+  起草前会严格区分三种情况。如果用户已经提供了文献或阅读笔记，就直接按这些素材起草。如果只给了题目，且当前的运行环境有联网或学术检索工具，就先查实一批真实论文和具体数据再动笔。如果既没有文献又不能联网检索，就**立刻停下来向用户说明原因**，绝不凭记忆硬凑空心教材，也不用占位符敷衍正文。
+- **写完自动做脚本检查，没有终端也能人工核对**  
+  有终端权限时，Agent 在交稿前会调用零依赖的本地脚本 [check_ai_tone.mjs](./scripts/check_ai_tone.mjs)，把报告里标出的 `FAIL` 和关键 `WARN` 逐句改完再交付。如果运行环境没有终端权限，就按 [SKILL.md](./SKILL.md) 末尾的 6 项人工清单逐条核对。
 
 ---
 
@@ -77,77 +75,89 @@ git clone https://github.com/ivvan3016/human-lang-pls.git "$HOME\.gemini\config\
 git clone https://github.com/ivvan3016/human-lang-pls.git .agents/skills/human-lang-pls
 ```
 
-> 其他支持 `SKILL.md` 规范的 Agent 客户端（如 Claude Code、Codex 等），直接将本仓库放入对应的 `skills/human-lang-pls/` 目录即可使用。
+> 其他支持 `SKILL.md` 规范的 Agent 客户端（比如 Claude Code、Codex 等），也可以直接把本仓库放进对应的 `skills/human-lang-pls/` 目录使用。
 
-### 触发方式
+### 使用示例
 
-安装后，直接向 Agent 提出**从零起草**中文综述、期刊论文、学位论文章节或课程论文初稿的需求即可自动命中，例如：
+安装完成后，直接让 Agent **从零起草**中文综述、期刊论文、学位论文章节或课程论文初稿即可触发，比如：
 
 ```text
-请帮我按《法医学杂志》综述格式，结合我给的这几篇文献笔记，从零起草一篇 4000 字左右的中文综述初稿。
+请按《计算机学报》的综述格式，结合我给的这几篇文献笔记，从零起草一篇 4000 字左右的中文综述初稿，主题是“大语言模型推理加速方法”。
 ```
 
 ---
 
 ## 单独使用体检脚本
 
-体检脚本仅依赖 **Node.js ≥ 18**，零第三方依赖，可脱离 Agent 直接在本地运行：
+脚本只依赖 **Node.js ≥ 18**，不需要安装任何第三方包，可以直接在本地命令行使用：
 
 ```bash
 # 检查指定文本或 Markdown 文件
 node scripts/check_ai_tone.mjs path/to/draft.md
 
-# 输出 JSON 结果（方便接入自定义工作流或 CI）
+# 输出 JSON 结果，方便接入脚本或自动化流程
 node scripts/check_ai_tone.mjs path/to/draft.md --json
 
 # 从标准输入读取
 cat path/to/draft.md | node scripts/check_ai_tone.mjs -
 
-# 查看帮助与退出码说明
+# 查看用法与退出码说明
 node scripts/check_ai_tone.mjs --help
 ```
 
-### 退出码约定
+### 退出码说明
 
 | 退出码 | 含义 |
 | --- | --- |
 | `0` | `PASS` 或仅含 `WARN` |
-| `2` | 存在 `FAIL` 项，需要定向修改后复测 |
+| `2` | 存在 `FAIL` 项，需要定向修改后重测 |
 | `1` | 命令行参数错误或文件读取失败 |
 
-### 输出示例
+### 实际输出示例
+
+对一段同时带有旧版高调词、政策工程黑话和口语省字的 AI 样例文本运行脚本，会得到类似下面的报告：
 
 ```text
 === 中文学术文本 AI 味体检报告 [FAIL] ===
-正文规模：2285 字 | 11 段 | 51 句
-单句指标：平均 44.8 字 | 平均 2.33 分句 | >=100字 0% | <=35字 31% | 分号 0% | 三连并列 20%
-词级指标：和=36 / 与=4 (与占 10%) | 可以=0 / 单字可=0/万字 | 自然虚词=43.8/万字 | “的”=23.6/千字
-文风与落点：高调词=0/万字 | 口癖词=0/万字 | 双引号=8.8/万字 | 段落CV=0.42 | 具体研究=17.5/万字
-深层细检：政策/工程黑话=65.6/万字 | 翻译腔/错搭=26.3/万字 | 过度口语/省词=17.5/万字 | 名词串打包=2处
+正文规模：245 字 | 2 段 | 2 句
+单句指标：平均 122.5 字 | 平均 7 分句 | >=100字 50% | <=35字 0% | 分号 50% | 三连并列 0%
+词级指标：和=1 / 与=3 (与占 75%) | 可以=0 / 单字可=0/万字 | 自然虚词=81.6/万字 | “的”=32.7/千字
+文风与落点：高调词=122.4/万字 | 口癖词=81.6/万字 | 双引号=40.8/万字 | 段落CV=N/A | 具体研究=0/万字
+深层细检：政策/工程黑话=163.3/万字 | 翻译腔/错搭=0/万字 | 过度口语/省词=122.4/万字 | 名词串打包=0处
 
 告警汇总：
-  [FAIL] POLICY_BUZZWORDS: 政策/工程/评述黑话过多（65.6/万字，共 15 次）
-  [FAIL] AWKWARD_COLLOCATIONS: 生造动宾搭配、翻译腔或错位借词过多（共 6 处，26.3/万字）
-  [FAIL] COLLOQUIAL_SLIPS: 过度口语化或单字省词过多（17.5/万字，共 4 次）
-  [WARN] PACKED_ABSTRACT_LIST: 检出 2 处长抽象名词串打包
+  [FAIL] AVG_SENTENCE_LEN: 平均句长 122.5 字，超过 90 字上限（建议 45-75 字）
+  [FAIL] HIGH_REG_VERBS: 高调公文动词与汇报黑话密度过高（122.4/万字，共 3 次，目标 <=6）
+  [WARN] TAIL_ELEVATION: 检出 1 处疑似段尾空泛拔高句，请人工核对删改
+  [FAIL] POLICY_BUZZWORDS: 政策/工程/评述黑话过多（163.3/万字，共 4 次）
+  [WARN] COLLOQUIAL_SLIPS: 检出 3 处偏口语或单字省词（122.4/万字），建议补全为规范书面词
+
+高调公文词与黑话命中（共 1 句，最多显示前 10 条）：
+  L1 [演进、制约、亟待]: 近年来，随着大语言模型与检索增强生成技术的持续演进，面向开放域问答的知识检索...
+
+政策/工程/评述黑话命中（共 1 句，最多显示前 10 条）：
+  L3 [全生命周期、关键节点、红线、之间存在明显张力]: 在工程实践中，这类系统不仅面临全生命周期关键节点的算力红线...
+
+过度口语与单字省词命中（共 1 句，最多显示前 10 条）：
+  L3 [盯着、关心不够、没配]: 在工程实践中，这类系统不仅面临全生命周期关键节点的算力红线...
 ```
 
-### 检查维度一览
+### 检查项目汇总
 
-| 维度 | 核心指标与检查项 |
+| 方面 | 主要指标与检查内容 |
 | --- | --- |
-| **选词与单字** | `和/与` 比例、`可以` 与单字 `可`、现代汉语日常虚词密度、“的”字密度、公文高调词与汇报黑话、政策/工程/社科评述黑话、翻译腔与错位借词、过度口语与单字省词 |
+| **选词与单字** | `和/与` 比例、`可以` 和单字 `可` 的分布、日常虚词密度、“的”字密度、公文高调词、政策和工程黑话、翻译腔与错位借词、过度口语和单字省词 |
 | **单句结构** | 平均句长、百字长句比例、35 字内短句比例、平均分句数、含分号句比例、`A、B与C` 三连并列、连续三连 `性/化` 抽象并列、套路句架、摘要抽象名词串打包 |
 | **段落组织** | 段落字数变异系数（CV）、中文双引号密度、段尾空泛拔高句 |
-| **内容落点** | 2000 字以上长综述是否具备具体作者引述（含中文姓名、APA、`et al.`）或实测研究对比 |
+| **研究落点** | 2000 字以上长综述是否包含具体作者引述（支持中文姓名、APA、`et al.`）或实测研究对比 |
 
 ---
 
-## 适用边界（Non-Goals）
+## 适用边界
 
-- **仅用于从零起草，不做旧稿润色**：实测发现，把已经充满 AI 腔的成稿喂给模型做局部“去 AI 味”润色，往往改不掉原有骨架，还容易滑向口语或换来新一批套词。因此本 Skill 明确限定只在**从零起草初稿**时触发。
-- **不做 AIGC 查重率对抗**：所有规则都围绕人类导师与审稿人的真实阅读感受设计，不针对知网、维普、万方等 AIGC 统计检测器做对抗调参。
-- **不适用于营销文、自媒体散文或参考文献排版**。
+- **只用于从零起草，不做旧稿润色**：实际测试下来，对已经充满 AI 特征的成稿做局部的去 AI 味润色效果并不好。原有的文章骨架改不掉，模型还容易换上另一批套词或滑成口语。因此本 Skill 明确限定只在**从零起草初稿**时触发。
+- **不做 AIGC 查重率对抗**：全部规则都面向导师、审稿人和同行的真实阅读体验，不针对知网、维普、万方等 AIGC 检测工具做查重对抗。
+- **不适用于公众号营销文、文学散文或参考文献的格式排版**。
 
 ---
 
@@ -155,11 +165,11 @@ node scripts/check_ai_tone.mjs --help
 
 ```text
 human-lang-pls/
-├── SKILL.md                       # Skill 主入口：文献分支、四层正向写作规范与 6 项无终端自查清单
+├── SKILL.md                       # Skill 主入口：文献核实分支、四层正向写法要求与 6 项无终端自查清单
 ├── references/
-│   └── style-contrast.md          # 四层实证对照表、三档语域校准表与 6 组跨学科正反示例
+│   └── style-contrast.md          # 四层实证对照表、三档语域对照表与 6 组跨学科正反示例
 ├── scripts/
-│   └── check_ai_tone.mjs          # 零依赖 Node.js 文本体检脚本（支持文件 / stdin / --json）
+│   └── check_ai_tone.mjs          # 零依赖 Node.js 文本检查脚本（支持文件 / stdin / --json）
 ├── tests/
 │   └── check_ai_tone.test.mjs     # 15 项单元测试、术语防误报测试与 CLI 集成测试
 └── README.md
@@ -167,21 +177,21 @@ human-lang-pls/
 
 ## 运行测试
 
-在仓库根目录直接执行：
+在仓库根目录直接运行：
 
 ```bash
 node --test
 ```
 
-默认会运行全部 14 项核心单元与 CLI 测试；如果你本地维护了自建对照语料目录，可以通过环境变量启用额外的语料校准测试：
+默认会跑完 14 项核心单元和 CLI 测试。如果你本地维护了自建对照语料目录，可以通过环境变量开启额外的语料校准测试：
 
 ```bash
 AI_TONE_CORPUS_DIR=/path/to/corpus node --test
 ```
 
-## 反馈与迭代
+## 反馈与补充
 
-如果你在实际起草中文论文时遇到新的漏网 AI 套词、翻译腔，或者发现体检脚本误报了某个学科的正规专业术语，欢迎提交 Issue，附上对应原句和学科背景，方便继续补充规则和防误报测试用例。
+如果你在实际起草中文论文时，遇到新的漏网 AI 套词或翻译腔，或者发现脚本误报了某个学科的正规专业术语，欢迎提 Issue 并附上原句和学科背景，方便我们继续补充规则和测试用例。
 
 ---
 
@@ -190,12 +200,11 @@ AI_TONE_CORPUS_DIR=/path/to/corpus node --test
 <details>
 <summary>Click to expand English summary</summary>
 
-**human-lang-pls** is an Agent Skill (following the `SKILL.md` standard) paired with a zero-dependency Node.js CLI checker (`scripts/check_ai_tone.mjs`) designed to make AI-drafted Chinese academic manuscripts and literature reviews read like authentic human scholarship.
+**human-lang-pls** is an Agent Skill (`SKILL.md` standard) paired with a zero-dependency Node.js CLI checker (`scripts/check_ai_tone.mjs`) that helps AI draft Chinese academic papers and literature reviews from scratch in natural human scholarly prose.
 
-**Key design choices:**
-- **Empirically grounded**: Built from multi-level (document, paragraph, sentence, word/character) comparisons between pre-ChatGPT (2020) Chinese core journal reviews and default AI drafts, plus real human line-by-line review.
-- **Drafting from scratch only**: Real-world testing showed that polishing an already AI-heavy draft preserves its structural stiffness and triggers over-correction into casual spoken Chinese. The skill intentionally triggers only when drafting from scratch.
-- **Zero citation fabrication**: Enforces a strict 3-branch literature rule (use user-supplied notes; search and verify real literature if web/academic search tools exist; otherwise stop and ask the user — no hollow textbook drafts and no placeholder padding).
-- **Balanced academic register**: Flags both stiff bureaucratic/policy/engineering buzzwords (`刻画`, `全生命周期`, `存在明显张力`, `前端/末端`, `归口`) and over-corrected colloquial/clipped phrases (`盯着`, `没配`, `卡死`, `抓起来`), while whitelisting domain STEM terms (`表面张力`, `氨基末端`, `共聚焦显微镜`, `闭环控制`, `依托咪酯`, `染色体结构变异`).
+- **Empirical baseline**: Built by comparing pre-ChatGPT (2020) Chinese core journal reviews against default AI drafts across document, paragraph, sentence, and word levels, followed by line-by-line human editing feedback.
+- **Drafting from scratch only**: Polishing already AI-heavy drafts rarely removes structural stiffness and often causes over-correction into casual spoken Chinese. This skill intentionally triggers only when drafting from scratch.
+- **No fabricated citations**: Uses user-provided literature directly, searches and verifies real papers when search tools are available, or stops and asks the user when offline with no references (no placeholder padding).
+- **Balanced academic register**: Catches both stiff bureaucratic/policy/engineering buzzwords and over-corrected colloquial/clipped phrases, while whitelisting standard STEM terms (`表面张力`, `氨基末端`, `共聚焦显微镜`, `闭环控制`, `染色体结构变异`).
 
 </details>
