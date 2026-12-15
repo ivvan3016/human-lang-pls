@@ -1,15 +1,15 @@
 ---
 name: human-lang-pls
-description: Use when drafting Chinese academic papers, literature reviews, course papers, thesis chapters, or journal manuscripts from scratch so the first draft reads like natural human scholarly prose rather than AI-generated text (中文学术写作、从零起草综述、期刊或课程论文初稿写作).
+description: Use when asked to write or draft Chinese academic text (literature reviews, course papers, thesis chapters, journal manuscripts, introductions, or sections) so it reads like natural human scholarship; do not use for polishing already AI-heavy drafts (中文学术写作、帮我写论文、写综述、写引言或章节初稿).
 ---
 
-# 中文学术初稿写作指南（面向真人学术读者）
+# 中文学术写作指南（面向真人学术读者）
 
 ## Overview
 
-这个 Skill 服务于导师、审稿人和同行这类真人学术读者，专门用于**从零起草**中文学术初稿，目标是在保持学术准确的前提下，从第一段开始就写出读过文献、用词规范、节奏自然的学者表达。
+这个 Skill 服务于导师、审稿人和同行这类真人学术读者，用于需要 AI **直接撰写或起草**中文学术正文的场景（包括整篇综述、课程论文，也包括单节正文、引言、讨论或续写），目标是在保持学术准确的前提下，从落笔开始就写出读过文献、用词规范、节奏自然的学者表达。
 
-**适用场景**：从零起草中文文献综述、期刊论文正文、学位论文章节、课程论文、引言和讨论展望的初稿。
+**适用场景**：让 AI 撰写或起草中文文献综述、期刊论文正文、学位论文章节、课程论文、引言、讨论与展望等学术内容（只要是“帮我写”的写作需求即可触发，不限于整篇从头写起）。
 **不适用场景**：对已经充满 AI 特征的成稿做局部“去 AI 味”润色（只改字面很难去掉原有骨架，容易换来新一批套词或口语毛病）；AIGC 查重率对抗优化；公众号、小红书、营销文或文学散文；文献排版。
 
 **两条绝对红线**：
@@ -18,7 +18,7 @@ description: Use when drafting Chinese academic papers, literature reviews, cour
 
 ---
 
-## 第一步：从零起草流程
+## 第一步：起草流程
 
 ### 1. 先检查文献来源（按以下三个条件严格分支，不要混用）
 - **条件 A — 用户已提供具体文献、实验数据或阅读笔记**：直接按这些材料起草，让主体段落围绕具体研究展开。
@@ -41,7 +41,7 @@ description: Use when drafting Chinese academic papers, literature reviews, cour
 
 ## 第二步：四层正向写法要求
 
-从零起草正文时按下面四个方面组织；需要查三档语域对照、具体替换词和跨学科正反写法示例时，阅读 [references/style-contrast.md](./references/style-contrast.md)。
+撰写正文时按下面四个方面组织；需要查三档语域对照、具体替换词和跨学科正反写法示例时，阅读 [references/style-contrast.md](./references/style-contrast.md)。
 
 ### 1. 选词和单字
 - **保留现代汉语的正常学术底色**：并列时优先用 `和`（让 `与` 占 `和+与` 的比例保持在 40% 以下）；表可能和能力时正常写 `可以`（不全篇压成单字 `可`）；表判断正常写 `是`；正常使用 `一个、一种、一些、这些、各种、许多、但是、不过、比如、也、还` 以及 `人们、我们、研究者`。

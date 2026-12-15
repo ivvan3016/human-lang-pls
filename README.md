@@ -3,7 +3,7 @@
 # human-lang-pls
 
 **Human language, please.**  
-让 AI **从零起草**的中文学术初稿，读起来更像真人学者写的文章。
+让 AI 帮你写的中文学术论文和综述，读起来更像真人学者写的文章。
 
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-111827?style=flat-square)](./SKILL.md)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?style=flat-square&logo=node.js&logoColor=white)](./scripts/check_ai_tone.mjs)
@@ -18,7 +18,7 @@
 
 `human-lang-pls` 是一个面向导师、审稿人和同行这类**真人学术读者**的中文学术写作 Agent Skill，同时附带一个零依赖的本地 Node.js 检查脚本。
 
-里面的规则不是拍脑袋凑出来的，而是从两件事总结出来的。第一，我们收集了 **2020 年前（ChatGPT 出现前）中文核心期刊的真人综述**，让 AI 不带任何去 AI 味提示重写相同主题，再把整篇文章的结构、段落的节奏、句子的写法和具体的选词逐条拿来做对比。第二，把规则拿去试写长综述，再由真人逐句审阅，把第一版漏掉的政策工程黑话和改过头的口语省字问题，都补进了现在的规则和脚本里。
+里面的规则由两个方面总结而来。第一，我们收集了 **2020 年前（ChatGPT 出现前）中文核心期刊的真人综述**，让 AI 不带任何去 AI 味提示重写相同主题，再把整篇文章的结构、段落的节奏、句子的写法和具体的选词逐条拿来做对比。第二，把规则拿去试写长综述，再由真人逐句审阅，把第一版漏掉的政策工程黑话和改过头的口语省字问题，都补进了现在的规则和脚本里。
 
 ---
 
@@ -29,7 +29,7 @@
 ### 默认 AI 常见写法
 > 近年来，随着大语言模型与检索增强生成技术的持续演进，面向开放域问答的知识检索正由传统关键词匹配迈向多模态语义推理新阶段，然而高度异质的文档切分粒度与跨段落上下文依赖之间的矛盾，构成了制约回答忠实度提升的关键瓶颈，亟待构建涵盖动态重排与幻觉溯源的“多维确证”评估体系，为大模型落地应用提供坚实可靠的理论支撑。
 
-### 使用 `human-lang-pls` 从零起草
+### 使用 `human-lang-pls` 撰写
 > 近年来，检索增强生成（RAG）在开放域问答中应用得越来越多。和只靠模型自身参数作答相比，先检索外部文档再生成回答，可以明显减少事实性错误。不过，文档切得太碎容易丢失上下文，切得太长又会带入大量无关段落，干扰模型判断。怎样兼顾检索精度和上下文完整，是目前问答系统准确率很难继续提高的一个主要原因。
 
 ---
@@ -79,10 +79,10 @@ git clone https://github.com/ivvan3016/human-lang-pls.git .agents/skills/human-l
 
 ### 使用示例
 
-安装完成后，直接让 Agent **从零起草**中文综述、期刊论文、学位论文章节或课程论文初稿即可触发，比如：
+安装完成后，只要向 Agent 提出写中文综述、论文初稿、引言、章节正文或续写等“帮我写”的需求就会触发，比如：
 
 ```text
-请按《计算机学报》的综述格式，结合我给的这几篇文献笔记，从零起草一篇 4000 字左右的中文综述初稿，主题是“大语言模型推理加速方法”。
+请按《计算机学报》的综述格式，结合我给的这几篇文献笔记，帮我写一篇 4000 字左右的中文综述，主题是“大语言模型推理加速方法”。
 ```
 
 ---
@@ -155,7 +155,7 @@ node scripts/check_ai_tone.mjs --help
 
 ## 适用边界
 
-- **只用于从零起草，不做旧稿润色**：实际测试下来，对已经充满 AI 特征的成稿做局部的去 AI 味润色效果并不好。原有的文章骨架改不掉，模型还容易换上另一批套词或滑成口语。因此本 Skill 明确限定只在**从零起草初稿**时触发。
+- **用于写作与起草，不做旧稿润色**：实际测试下来，对已经充满 AI 特征的成稿做局部的去 AI 味润色效果并不好。原有的文章骨架改不掉，模型还容易换上另一批套词或滑成口语。因此本 Skill 面向学术写作与起草场景（整篇起草或单节撰写均可触发），不用于对已有 AI 成稿做表面润色。
 - **不做 AIGC 查重率对抗**：全部规则都面向导师、审稿人和同行的真实阅读体验，不针对知网、维普、万方等 AIGC 检测工具做查重对抗。
 - **不适用于公众号营销文、文学散文或参考文献的格式排版**。
 
@@ -200,10 +200,10 @@ AI_TONE_CORPUS_DIR=/path/to/corpus node --test
 <details>
 <summary>Click to expand English summary</summary>
 
-**human-lang-pls** is an Agent Skill (`SKILL.md` standard) paired with a zero-dependency Node.js CLI checker (`scripts/check_ai_tone.mjs`) that helps AI draft Chinese academic papers and literature reviews from scratch in natural human scholarly prose.
+**human-lang-pls** is an Agent Skill (`SKILL.md` standard) paired with a zero-dependency Node.js CLI checker (`scripts/check_ai_tone.mjs`) that helps AI write and draft Chinese academic papers, literature reviews, and thesis sections in natural human scholarly prose.
 
 - **Empirical baseline**: Built by comparing pre-ChatGPT (2020) Chinese core journal reviews against default AI drafts across document, paragraph, sentence, and word levels, followed by line-by-line human editing feedback.
-- **Drafting from scratch only**: Polishing already AI-heavy drafts rarely removes structural stiffness and often causes over-correction into casual spoken Chinese. This skill intentionally triggers only when drafting from scratch.
+- **Writing and drafting, not polishing AI drafts**: Polishing already AI-heavy drafts rarely removes structural stiffness and often causes over-correction into casual spoken Chinese. This skill triggers on academic writing and drafting requests (full drafts or individual sections), rather than polishing existing AI-generated prose.
 - **No fabricated citations**: Uses user-provided literature directly, searches and verifies real papers when search tools are available, or stops and asks the user when offline with no references (no placeholder padding).
 - **Balanced academic register**: Catches both stiff bureaucratic/policy/engineering buzzwords and over-corrected colloquial/clipped phrases, while whitelisting standard STEM terms (`表面张力`, `氨基末端`, `共聚焦显微镜`, `闭环控制`, `染色体结构变异`).
 
