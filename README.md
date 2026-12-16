@@ -57,25 +57,68 @@
 
 ## 快速安装
 
-### Antigravity 全局安装（推荐，所有工作区生效）
+本仓库遵循 `SKILL.md` 规范，直接 `git clone` 到对应客户端的 Skills 目录即可生效。
 
-**macOS / Linux**
-```bash
-git clone https://github.com/ivvan3016/human-lang-pls.git ~/.gemini/config/skills/human-lang-pls
-```
+### Antigravity
 
-**Windows (PowerShell)**
-```powershell
-git clone https://github.com/ivvan3016/human-lang-pls.git "$HOME\.gemini\config\skills\human-lang-pls"
-```
+- **全局安装（所有工作区生效）**
 
-### 单个项目工作区安装
+  macOS / Linux：
+  ```bash
+  git clone https://github.com/ivvan3016/human-lang-pls.git ~/.gemini/config/skills/human-lang-pls
+  ```
 
-```bash
-git clone https://github.com/ivvan3016/human-lang-pls.git .agents/skills/human-lang-pls
-```
+  Windows (PowerShell)：
+  ```powershell
+  git clone https://github.com/ivvan3016/human-lang-pls.git "$HOME\.gemini\config\skills\human-lang-pls"
+  ```
 
-> 其他支持 `SKILL.md` 规范的 Agent 客户端（比如 Claude Code、Codex 等），也可以直接把本仓库放进对应的 `skills/human-lang-pls/` 目录使用。
+- **仅当前项目生效**
+  ```bash
+  git clone https://github.com/ivvan3016/human-lang-pls.git .agents/skills/human-lang-pls
+  ```
+
+### Claude Code
+
+- **全局安装（所有项目生效）**
+
+  macOS / Linux：
+  ```bash
+  git clone https://github.com/ivvan3016/human-lang-pls.git ~/.claude/skills/human-lang-pls
+  ```
+
+  Windows (PowerShell)：
+  ```powershell
+  git clone https://github.com/ivvan3016/human-lang-pls.git "$HOME\.claude\skills\human-lang-pls"
+  ```
+
+- **仅当前项目生效**
+  ```bash
+  git clone https://github.com/ivvan3016/human-lang-pls.git .claude/skills/human-lang-pls
+  ```
+
+> 安装后既可以根据需求自动触发，也可以在对话里直接输入 `/human-lang-pls` 手动调用。
+
+### OpenAI Codex
+
+- **全局安装（所有项目生效）**
+
+  macOS / Linux：
+  ```bash
+  git clone https://github.com/ivvan3016/human-lang-pls.git ~/.agents/skills/human-lang-pls
+  ```
+
+  Windows (PowerShell)：
+  ```powershell
+  git clone https://github.com/ivvan3016/human-lang-pls.git "$HOME\.agents\skills\human-lang-pls"
+  ```
+
+- **仅当前项目生效**
+  ```bash
+  git clone https://github.com/ivvan3016/human-lang-pls.git .agents/skills/human-lang-pls
+  ```
+
+> 说明：Codex 按开放标准读取用户目录里的 `~/.agents/skills/` 和项目里的 `.agents/skills/`（如果你的旧版 Codex 配置仍指向 `~/.codex/skills/`，克隆到 `~/.codex/skills/human-lang-pls` 即可）。安装完成以后，除了按提问自动触发，也可以用 `$human-lang-pls` 或 `/skills` 手动选用。
 
 ### 使用示例
 
