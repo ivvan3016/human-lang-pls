@@ -19,7 +19,7 @@ const POLICY_BUZZWORDS = [
   '(?:明显|存在|之间)[^，。；]{0,4}张力',
   '理顺[^，。；]{0,6}(?:机制|关系|体制|流程|渠道)',
   '流弊', '流于(?:形式|表面|过场|事后|口号)',
-  '账面', '照账', '两张皮', '制度盲区', '打下扎实基础',
+  '账面', '照账', '台账', '两张皮', '制度盲区', '打下扎实基础',
   '痛点', '(?:出现|存在)断层', '倒逼', '抓手',
   '找到[^，。；]{0,4}平衡点',
 ];
@@ -681,7 +681,7 @@ export function analyzeText(rawText) {
     addFlag(
       'FAIL',
       'POLICY_BUZZWORDS',
-      `政策/工程/评述黑话过多（${policyBuzzPer10k}/万字，共 ${policyBuzzTotal} 次），如“全生命周期/红线/前端/末端/归口/张力/流弊/账面”等`,
+      `政策/工程/评述黑话过多（${policyBuzzPer10k}/万字，共 ${policyBuzzTotal} 次），如“全生命周期/红线/前端/末端/归口/张力/流弊/账面/台账”等`,
     );
   } else if (policyBuzzTotal >= 2 || policyBuzzPer10k > 5) {
     addFlag(

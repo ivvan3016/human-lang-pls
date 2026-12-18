@@ -366,4 +366,12 @@ test('v2 rules catch policy/engineering buzzwords, awkward collocations, colloqu
   assert.ok(report.includes('生造搭配与翻译腔'));
   assert.ok(report.includes('过度口语与单字省词'));
   assert.ok(report.includes('抽象名词串打包'));
+
+  const taizhangRes = analyzeText(
+    '实验室需要建立动态台账并完善风险台账管理，确保每笔消耗都记入纸质台账。',
+  );
+  assert.ok(
+    taizhangRes.hits.policyBuzzwords.some((h) => h.words.includes('台账')),
+    '台账 must be caught as a policy/administrative buzzword',
+  );
 });
